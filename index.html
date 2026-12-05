@@ -13,28 +13,31 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Chart.js CDN -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- GSAP CDN (Restrained Motion Transitions) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <!-- Firebase App & Firestore CDN (Compat Mode for vanilla JS) -->
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
-  <!-- Inter Font -->
+  <!-- Geist & Geist Mono Fonts (Design-Taste Technical UI Pairing) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
+            sans: ['Geist', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['Geist Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           },
           colors: {
             brand: {
-              50: '#ecfdf5',
-              100: '#d1fae5',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#047857',
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
             }
           }
         }
@@ -43,8 +46,8 @@
   </script>
   <style>
     body {
-      font-family: 'Inter', sans-serif;
-      transition: background-color 0.3s ease, color 0.3s ease;
+      font-family: 'Geist', system-ui, -apple-system, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
     ::-webkit-scrollbar {
       width: 6px;
@@ -338,17 +341,15 @@
       background-color: #1e293b;
     }
     .dash-checkbox:hover {
-      border-color: #818cf8;
+      border-color: #64748b;
     }
     .dash-checkbox:checked {
-      background-color: #4f46e5;
-      border-color: #4f46e5;
-      box-shadow: 0 0 10px rgba(99, 102, 241, 0.45);
+      background-color: #2563eb;
+      border-color: #2563eb;
     }
     .dark .dash-checkbox:checked {
-      background-color: #6366f1;
-      border-color: #6366f1;
-      box-shadow: 0 0 12px rgba(99, 102, 241, 0.55);
+      background-color: #3b82f6;
+      border-color: #3b82f6;
     }
     .dash-checkbox::before {
       content: "";
@@ -466,23 +467,222 @@
     .sync-btn-illuminating-red {
       animation: syncRedIllumination 1.2s ease-in-out infinite !important;
     }
+
+    /* ==========================================================================
+       DESIGN-TASTE FRONTEND SYSTEM
+       (Geist + Geist Mono, Neutral Slate, Liquid Glass Refraction, Spotlight,
+        Tactile Press Physics & Live Sync Skeleton Shimmer)
+       ========================================================================== */
+    #dashboard-app {
+      position: relative;
+      background-color: #f8fafc;
+    }
+    .dark #dashboard-app {
+      background-color: #090b10;
+    }
+
+    /* Fixed Architectural Hairline Dot Grid (Zero Glow, Zero Scroll Repaint) */
+    #dt-architectural-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+      background-image: radial-gradient(rgba(15, 23, 42, 0.085) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .dark #dt-architectural-grid {
+      opacity: 0.28;
+      background-image: radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+    }
+
+    /* Deterministic Tabular Numerics for KPIs & Data Tables */
+    table td,
+    table th,
+    #kpi-total-leads-val,
+    #kpi-connected-val,
+    #kpi-not-connected-val,
+    #kpi-converted-val,
+    #calicut-kpi-students,
+    #calicut-kpi-total-fees,
+    #calicut-kpi-paid-amount,
+    #calicut-kpi-balance-amount,
+    [id*="-kpi-"] {
+      font-variant-numeric: tabular-nums;
+    }
+    #kpi-total-leads-val,
+    #kpi-connected-val,
+    #kpi-not-connected-val,
+    #kpi-converted-val,
+    #calicut-kpi-students,
+    #calicut-kpi-total-fees,
+    #calicut-kpi-paid-amount,
+    #calicut-kpi-balance-amount {
+      font-family: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+      letter-spacing: -0.03em;
+    }
+
+    /* Restrained Frosted Sidebar (1px Inner Refraction, Neutral Slate) */
+    #app-sidebar {
+      background-color: rgba(255, 255, 255, 0.88) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-right: 1px solid rgba(15, 23, 42, 0.08) !important;
+      box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.7);
+    }
+    .dark #app-sidebar {
+      background-color: rgba(13, 17, 26, 0.86) !important;
+      border-right: 1px solid rgba(255, 255, 255, 0.07) !important;
+      box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.03);
+    }
+
+    /* Liquid Glass & Background-Tinted Diffusion Surfaces (No Neon Glows) */
+    #global-filter-section,
+    #dashboard-app main section > div.rounded-2xl,
+    #dashboard-app main section .grid > div.rounded-2xl,
+    #section-rep-performance {
+      background-color: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-color: rgba(15, 23, 42, 0.08);
+      box-shadow:
+        0 12px 28px -14px rgba(15, 23, 42, 0.07),
+        0 1px 2px rgba(15, 23, 42, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .dark #global-filter-section,
+    .dark #dashboard-app main section > div.rounded-2xl,
+    .dark #dashboard-app main section .grid > div.rounded-2xl,
+    .dark #section-rep-performance {
+      background-color: rgba(15, 20, 31, 0.84);
+      border-color: rgba(255, 255, 255, 0.08);
+      box-shadow:
+        0 16px 34px -16px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    /* Keep Filter Bars & Dropdown Popovers Above Sibling Cards */
+    #global-filter-section,
+    #section-calicut-branch > div:first-child {
+      position: relative;
+      z-index: 30;
+    }
+
+    /* Spotlight Border & Subtle Micro-Lift on KPI Cards */
+    .dt-spotlight-card {
+      position: relative;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+    }
+    .dt-spotlight-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      background: radial-gradient(
+        220px circle at var(--dt-mx, 50%) var(--dt-my, 50%),
+        rgba(37, 99, 235, 0.07),
+        transparent 72%
+      );
+    }
+    .dark .dt-spotlight-card::after {
+      background: radial-gradient(
+        220px circle at var(--dt-mx, 50%) var(--dt-my, 50%),
+        rgba(148, 163, 184, 0.11),
+        transparent 72%
+      );
+    }
+    .dt-spotlight-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(15, 23, 42, 0.16) !important;
+    }
+    .dark .dt-spotlight-card:hover {
+      border-color: rgba(255, 255, 255, 0.16) !important;
+    }
+    .dt-spotlight-card:hover::after {
+      opacity: 1;
+    }
+
+    /* Tactile Micro-Press Feedback on Interactive Controls */
+    #dashboard-app button:not(:disabled):active,
+    #login-overlay button:not(:disabled):active {
+      transform: scale(0.985) translateY(0.5px);
+    }
+
+    /* Live Sync Skeleton Shimmer on KPI Values */
+    @keyframes dtSkeletonShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .dt-skeleton-loading {
+      position: relative;
+      color: transparent !important;
+      border-radius: 0.5rem;
+      background: linear-gradient(90deg, rgba(148, 163, 184, 0.16) 25%, rgba(148, 163, 184, 0.32) 50%, rgba(148, 163, 184, 0.16) 75%);
+      background-size: 200% 100%;
+      animation: dtSkeletonShimmer 1.25s ease-in-out infinite;
+      user-select: none;
+    }
+    .dark .dt-skeleton-loading {
+      background: linear-gradient(90deg, rgba(51, 65, 85, 0.35) 25%, rgba(71, 85, 105, 0.6) 50%, rgba(51, 65, 85, 0.35) 75%);
+      background-size: 200% 100%;
+    }
+
+    /* Refined Architectural Login Card (Zero Neon/Purple Glow) */
+    .dt-login-card {
+      background: rgba(255, 255, 255, 0.96) !important;
+      border: 1px solid rgba(15, 23, 42, 0.10) !important;
+      box-shadow:
+        0 24px 56px -18px rgba(0, 0, 0, 0.50),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+    .dark .dt-login-card {
+      background: rgba(15, 20, 31, 0.92) !important;
+      border: 1px solid rgba(255, 255, 255, 0.09) !important;
+      box-shadow:
+        0 28px 60px -18px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    /* Respect Reduced Motion Preferences Strictly */
+    @media (prefers-reduced-motion: reduce) {
+      .dt-spotlight-card,
+      .dt-spotlight-card::after,
+      .dt-skeleton-loading,
+      #dashboard-app button,
+      #login-overlay button {
+        transition: none !important;
+        transform: none !important;
+        animation: none !important;
+      }
+      .dt-spotlight-card::after {
+        display: none !important;
+      }
+    }
   </style>
 </head>
-<body class="min-h-screen bg-[#0b0f19] dark:bg-slate-950 text-slate-900 dark:text-slate-100">
+<body class="min-h-[100svh] bg-[#090b10] dark:bg-[#090b10] text-slate-900 dark:text-slate-100 antialiased">
 
   <!-- FULLSCREEN LOGIN AUTHENTICATION (SOLID OPAQUE - NO BLUR OR REVEAL) -->
-  <div id="login-overlay" class="fixed inset-0 z-[999999] bg-[#0b0f19] flex items-center justify-center p-4 sm:p-6 opacity-100">
-    <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-2xl space-y-6 relative overflow-hidden">
+  <div id="login-overlay" class="fixed inset-0 z-[999999] bg-[#090b10] flex items-center justify-center p-4 sm:p-6 opacity-100 overflow-hidden">
+    <!-- Subtle Architectural Dot Grid (Zero Neon Glow) -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-25" style="background-image: radial-gradient(rgba(148, 163, 184, 0.22) 1px, transparent 1px); background-size: 24px 24px;"></div>
+    <div id="ag-login-card" class="dt-login-card w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-2xl space-y-6 relative z-10 overflow-hidden">
       
-      <!-- Top Accent Gradient Line -->
-      <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-indigo-500 via-purple-500 to-indigo-600"></div>
+      <!-- Calibrated Hairline Top Accent (No Purple Gradient) -->
+      <div class="absolute top-0 left-0 right-0 h-1 bg-slate-900 dark:bg-slate-100"></div>
 
-      <!-- Brand & Header -->
-      <div class="text-center space-y-2 pt-2">
-        <div class="w-14 h-14 rounded-2xl bg-indigo-600 flex items-center justify-center text-white font-black text-2xl tracking-tighter shadow-md shadow-indigo-600/30 mx-auto">
+      <!-- Brand & Header (Left-Aligned Executive Lockup) -->
+      <div class="flex items-center gap-3.5 pt-2">
+        <div class="w-11 h-11 rounded-xl bg-slate-900 dark:bg-white flex items-center justify-center text-white dark:text-slate-900 font-black text-xl tracking-tighter shrink-0">
           A
         </div>
-        <h1 class="text-2xl font-black text-slate-900 dark:text-white tracking-tight">ASH ACADEMY</h1>
+        <div class="min-w-0">
+          <h1 class="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">ASH ACADEMY</h1>
+          <p class="text-xs font-medium text-slate-500 dark:text-slate-400">Business Intelligence Workspace</p>
+        </div>
       </div>
 
       <!-- Error Notification Banner -->
@@ -578,10 +778,13 @@
   </div>
 
   <!-- DASHBOARD APPLICATION CONTAINER (COMPLETELY HIDDEN UNTIL AUTHENTICATED & LOADED) -->
-  <div id="dashboard-app" class="hidden min-h-screen w-full flex flex-col lg:flex-row bg-[#f8fafc] dark:bg-slate-950 opacity-0">
+  <div id="dashboard-app" class="hidden min-h-[100svh] w-full flex flex-col lg:flex-row bg-[#f8fafc] dark:bg-[#090b10] opacity-0">
+
+    <!-- ARCHITECTURAL HAIRLINE DOT GRID BACKDROP -->
+    <div id="dt-architectural-grid" aria-hidden="true"></div>
 
     <!-- LEFT SIDEBAR NAVIGATION (COLLAPSIBLE - CLICK "A" LOGO TO TOGGLE) -->
-    <aside id="app-sidebar" class="w-full lg:w-64 lg:sticky lg:top-0 lg:h-screen bg-white dark:bg-slate-900 border-r border-slate-200/80 dark:border-slate-800 p-5 flex flex-col shrink-0 overflow-hidden">
+    <aside id="app-sidebar" class="relative z-20 w-full lg:w-64 lg:sticky lg:top-0 lg:h-[100dvh] bg-white dark:bg-slate-900 border-r border-slate-200/80 dark:border-slate-800 p-5 flex flex-col shrink-0 overflow-hidden">
       
       <!-- 1. TOP LOCKED HEADER: BRAND LOGO -->
       <div class="sidebar-logo-container flex items-center gap-3 shrink-0 pb-4 border-b border-slate-100 dark:border-slate-800/80">
@@ -788,7 +991,7 @@
   </aside>
 
   <!-- MAIN DASHBOARD CONTENT AREA -->
-  <main class="flex-1 min-w-0 p-4 sm:p-6 md:p-8 space-y-6 max-w-[1600px]">
+  <main class="relative z-10 flex-1 min-w-0 p-4 sm:p-6 md:p-8 space-y-6 max-w-[1600px]">
 
     <!-- TOP FILTER BAR (DATE RANGE, SALES REP, LEAD SOURCE) -->
     <section id="global-filter-section" class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-4">
@@ -3860,6 +4063,9 @@
       requestAnimationFrame(() => {
         app.classList.remove('opacity-0');
         app.classList.add('opacity-100');
+        if (typeof animateAntigravityView === 'function') {
+          animateAntigravityView(currentView);
+        }
       });
 
       // 4. Dispatch resize & redraw charts once layout is fully realized
@@ -4515,6 +4721,7 @@
     document.addEventListener('DOMContentLoaded', async () => {
       initTheme();
       initSidebarState();
+      initAntigravityMotion();
       initFirebaseModule();
       initEmployeeStatusModule();
       updateAllSyncUI('normal');
@@ -4756,6 +4963,10 @@
           loadAndRenderUserSettingsView();
         }
       }
+
+      if (typeof animateAntigravityView === 'function') {
+        animateAntigravityView(viewName);
+      }
     }
 
     function toggleFullScreenScoreboard() {
@@ -4982,8 +5193,27 @@
       });
     }
 
+    function setKpiSkeletonState(isLoading) {
+      const kpiIds = [
+        'kpi-total-leads-val', 'kpi-connected-val', 'kpi-not-connected-val', 'kpi-converted-val',
+        'calicut-kpi-students', 'calicut-kpi-total-fees', 'calicut-kpi-paid-amount', 'calicut-kpi-balance-amount'
+      ];
+      kpiIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (isLoading) {
+          el.classList.add('dt-skeleton-loading');
+          el.setAttribute('aria-busy', 'true');
+        } else {
+          el.classList.remove('dt-skeleton-loading');
+          el.removeAttribute('aria-busy');
+        }
+      });
+    }
+
     async function triggerManualSync() {
       updateAllSyncUI('syncing');
+      setKpiSkeletonState(true);
       try {
         const success = await fetchLiveData(true);
         if (success) {
@@ -4994,6 +5224,8 @@
       } catch (err) {
         console.error('Manual sync error:', err);
         updateAllSyncUI('error');
+      } finally {
+        setKpiSkeletonState(false);
       }
     }
 
@@ -9037,6 +9269,124 @@ function renderSingleParetoChart(canvasId, existingChartInstance, labels, barDat
 
         tbody.appendChild(tr);
       });
+    }
+
+    /* ==========================================================================
+       DESIGN-TASTE MOTION & SPOTLIGHT ENGINE
+       (Restrained Transform/Opacity Cascades + Cursor Spotlight, Reduced-Motion Safe)
+       ========================================================================== */
+    let agMotionInitialized = false;
+
+    function isReducedMotionPreferred() {
+      return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }
+
+    function initAntigravity3DTilt() {
+      if (isReducedMotionPreferred()) return;
+      if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+
+      const kpiSelectors = [
+        '#section-overview > .grid > div.rounded-2xl',
+        '#section-calicut-branch > .grid > div.rounded-2xl',
+        '#section-daily-report > .grid > div.rounded-2xl',
+        '#section-weekly-report > .grid > div.rounded-2xl',
+        '#section-emp-status > .grid > div.rounded-2xl'
+      ].join(', ');
+
+      const cards = document.querySelectorAll(kpiSelectors);
+      cards.forEach(card => {
+        if (card.dataset.dtSpotlightBound === 'true') return;
+        if (card.querySelector('table, canvas, select, input')) return;
+
+        card.dataset.dtSpotlightBound = 'true';
+        card.classList.add('dt-spotlight-card');
+
+        card.addEventListener('pointermove', (e) => {
+          if (isReducedMotionPreferred()) return;
+          const rect = card.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const relX = Math.round(((e.clientX - rect.left) / rect.width) * 100);
+          const relY = Math.round(((e.clientY - rect.top) / rect.height) * 100);
+          card.style.setProperty('--dt-mx', `${relX}%`);
+          card.style.setProperty('--dt-my', `${relY}%`);
+        });
+      });
+    }
+
+    function initAntigravityMotion() {
+      if (agMotionInitialized) return;
+      agMotionInitialized = true;
+
+      if (isReducedMotionPreferred()) return;
+
+      initAntigravity3DTilt();
+
+      if (typeof gsap === 'undefined') return;
+
+      // Clean, restrained entrance on Login Card (transform + opacity only)
+      const loginOverlay = document.getElementById('login-overlay');
+      const loginCard = document.getElementById('ag-login-card');
+      if (loginOverlay && !loginOverlay.classList.contains('hidden') && loginCard) {
+        gsap.fromTo(
+          loginCard,
+          { y: 16, opacity: 0, willChange: 'transform' },
+          { y: 0, opacity: 1, duration: 0.48, ease: 'power3.out', clearProps: 'transform,opacity,willChange' }
+        );
+      }
+    }
+
+    function animateAntigravityView(viewName) {
+      if (isReducedMotionPreferred() || typeof gsap === 'undefined') return;
+
+      const viewMap = {
+        'overview': 'section-overview',
+        'rep-performance': 'section-rep-performance',
+        'rep': 'section-rep-performance',
+        'intelligence': 'intelligence-view',
+        'daily-report': 'section-daily-report',
+        'weekly-report': 'section-weekly-report',
+        'calicut-branch': 'section-calicut-branch',
+        'calicut': 'section-calicut-branch',
+        'calicut_branch': 'section-calicut-branch',
+        'emp-status': 'section-emp-status',
+        'settings': 'section-settings'
+      };
+
+      const sectionId = viewMap[viewName] || 'section-overview';
+      const sectionEl = document.getElementById(sectionId);
+      if (!sectionEl || sectionEl.classList.contains('hidden')) return;
+
+      initAntigravity3DTilt();
+
+      const targets = [];
+      Array.from(sectionEl.children).forEach(child => {
+        if (child.classList.contains('hidden')) return;
+        if (child.id && child.id.includes('modal')) return;
+        if (child.classList.contains('grid')) {
+          Array.from(child.children).forEach(gridItem => {
+            if (!gridItem.classList.contains('hidden')) targets.push(gridItem);
+          });
+        } else {
+          targets.push(child);
+        }
+      });
+
+      if (targets.length === 0) return;
+
+      gsap.killTweensOf(targets);
+      gsap.fromTo(
+        targets,
+        { y: 14, opacity: 0, willChange: 'transform' },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.42,
+          stagger: 0.08,
+          ease: 'power3.out',
+          overwrite: 'auto',
+          clearProps: 'transform,opacity,willChange'
+        }
+      );
     }
   </script>
 </body>
